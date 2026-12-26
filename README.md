@@ -1,11 +1,13 @@
 # Lucid Dream VR · PICO 4 Ultra 协作指南
 
-项目面向 **PICO 4 Ultra / PICO OS 5**，使用 **PICO Unity Integration SDK 3.4.0**。主分支固定 **Unity 6000.0.85f2**，请先配置本地 SDK，再用 Unity Hub 打开工程。**Unity 6.3.27 已通过编辑器编译和示例场景播放，尚未验证 Android 构建和真机。** 6.3 会升级项目依赖，请在独立副本测试。
+项目面向 **PICO 4 Ultra / PICO OS 5**。开发和排查问题时，请使用 [PICO Unity Integration SDK 3.4.0 官方中文指南](https://developer.picoxr.com/zh/document/unity/overview/?v=3.4.0)。查阅手柄输入、追踪、渲染和平台服务时，请确认文档版本为 **3.4.0**。
+
+主分支使用 **Unity 6000.0.85f2**。请先配置本地 SDK，再用 Unity Hub 打开工程。**Unity 6.3.27** 是另行测试的编辑器版本，已通过编译和示例场景播放，尚未验证 Android 构建和真机。6.3 会升级项目依赖，请在独立副本测试。
 
 ## 首次拉取
 
 1. 用 Git 克隆 [LIUYANGYU](https://github.com/ubdog-design/LIUYANGYU)，切到 `main`。若之前已克隆，先保存自己的改动，再拉取最新提交。
-2. 从 [PICO 官方下载中心](https://developer.picoxr.com/resources/) 取得 **Unity Integration SDK 3.4.0** 完整 ZIP，已有同版原包可以复用。解压后找到直接包含 `package.json`、`Runtime` 和 `Editor` 的那层目录。清单中 `name` 应为 `com.unity.xr.picoxr`，`version` 应为 `3.4.0`。请勿把 PICO OS 6 的 XR 6.3.2 或 SpatialAdapter 混入本工程。
+2. 按 [PICO 官方 SDK 介绍](https://developer.picoxr.com/zh/document/unity/?v=3.4.0) 取得 **PICO Unity Integration SDK 3.4.0** 完整 ZIP，已有同版原包可以复用。解压后找到直接包含 `package.json`、`Runtime` 和 `Editor` 的那层目录。清单中 `name` 应为 `com.unity.xr.picoxr`，`version` 应为 `3.4.0`。
 3. 任选下面一种方式设置本地目录，然后打开 Unity。SDK 放在哪个磁盘或用户目录都可以。
 
 ### 已有解压目录 · Windows
@@ -62,7 +64,7 @@ git diff HEAD -- Packages/manifest.json Packages/packages-lock.json
 
 ## Unity 6.3.27 兼容性
 
-**官方支持范围**　[Unity 6000.3.27f1](https://unity.com/releases/editor/whats-new/6000.3.27f1) 是本次核对的精确版本。[PICO 硬件和软件要求](https://developer.picoxr.com/document/unity/hardware-and-software-requirements/) 列出 PICO 4 Ultra，并将 Unity 6.3 列为 Integration SDK 支持的最高编辑器版本。这个范围不能单独证明每个补丁版本或真机功能可用。
+**官方支持范围**　[PICO 硬件和软件要求](https://developer.picoxr.com/zh/document/unity/hardware-and-software-requirements/?v=3.4.0) 列出 PICO 4 Ultra 的系统要求为 PICO OS 5.14.0 及以上，支持的 Unity 编辑器版本上限为 6.3。真机测试前请先核对头显系统版本。本次实测的编辑器为 [Unity 6000.3.27f1](https://unity.com/releases/editor/whats-new/6000.3.27f1)。
 
 **实测方法**　2026-12-26，在 Windows 上从待提交内容导出独立工程，使用另一位置重新解压的官方包，启用图形设备运行后台编辑器。检查 `unity command package list`、`unity command script recompile_status` 和 `unity command console status`，核实 8 个 PICO 程序集。使用 `unity command scene open` 打开 SampleScene，进入 Play Mode，以 `unity command job wait` 观察 `UnityEngine.Time.frameCount` 变化，退出后再读控制台。
 
