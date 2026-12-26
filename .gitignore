@@ -101,6 +101,16 @@ crashlytics-build.properties
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
 
+# Each developer supplies the local PICO Integration 3.4.0 package.
+# Match a real folder, a Windows junction or a symbolic link.
+/LocalPackages/com.unity.xr.picoxr
+
+# PICO Integration 3.4.0 recreates these SDK prefabs on editor update.
+/Assets/Resources/PXR_DebuggerPanel.prefab
+/Assets/Resources/PXR_DebuggerPanel.prefab.meta
+/Assets/Resources/PXR_PICODebugger.prefab
+/Assets/Resources/PXR_PICODebugger.prefab.meta
+
 # --- OS & Office generated files (Windows & macOS) ---
 .DS_Store
 .DS_Store?
