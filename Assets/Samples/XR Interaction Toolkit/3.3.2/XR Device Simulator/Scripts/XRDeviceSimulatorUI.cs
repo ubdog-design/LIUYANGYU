@@ -380,6 +380,32 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.DeviceSimulator
         protected void Start()
         {
             var simulator = GetComponentInParent<XRDeviceSimulator>();
+            if (simulator == null)
+                return;
+
+            if (HasShortcutControls(simulator))
+                Initialize(simulator);
+            else
+                StartCoroutine(WaitForShortcutControls(simulator));
+        }
+
+        // A graphics-enabled batch editor can still have no keyboard or mouse.
+        // Only the shortcut panels need these bindings. Keep the simulator running.
+        static bool HasShortcutControls(XRDeviceSimulator simulator)
+        {
+            return Keyboard.current != null && Mouse.current != null &&
+                simulator.cycleDevicesAction?.action?.controls.Count > 0 &&
+                simulator.manipulateHeadAction?.action?.controls.Count > 0 &&
+                simulator.axis2DAction?.action?.controls.Count >= 4;
+        }
+
+        System.Collections.IEnumerator WaitForShortcutControls(XRDeviceSimulator simulator)
+        {
+            m_XRDeviceSimulatorMainPanel.SetActive(false);
+            m_XRDeviceSimulatorCollapsedPanel.SetActive(false);
+            while (simulator != null && !HasShortcutControls(simulator))
+                yield return null;
+
             if (simulator != null)
                 Initialize(simulator);
         }
@@ -390,7 +416,7 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.DeviceSimulator
         protected void Update()
         {
 #if XR_HANDS_1_1_OR_NEWER
-            if (m_DeviceLifecycleManager.deviceMode != SimulatedDeviceLifecycleManager.DeviceMode.Hand)
+            if (m_DeviceLifecycleManager == null || m_DeviceLifecycleManager.deviceMode != SimulatedDeviceLifecycleManager.DeviceMode.Hand)
                 return;
 
             for (var index = 0; index < m_HandExpressionManager.simulatedHandExpressions.Count; ++index)
