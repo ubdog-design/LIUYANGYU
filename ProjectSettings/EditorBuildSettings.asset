@@ -6,8 +6,10 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/Scenes/DemoScene.unity
+    guid: 73da3028ec2ae9449a1e2a0736906fc1
   m_configObjects:
+    Unity.XR.PXR.Settings: {fileID: 11400000, guid: 9f371303aaae5a1449c43b5dc683342e, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: ab6bf16770e365240a53879023f3080c, type: 2}
   m_UseUCBPForAssetBundles: 0
